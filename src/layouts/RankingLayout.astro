@@ -1,0 +1,244 @@
+---
+import Layout from './Layout.astro';
+
+const { frontmatter } = Astro.props;
+const products = frontmatter.products || [];
+
+// Find pinakasulit product
+const pinakasulit = products.find(p => p.pinakasulit) || products[0];
+---
+
+<Layout title={frontmatter.title} description={frontmatter.description}>
+  <!-- Breadcrumb -->
+  <div class="bg-gray-50 border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <nav class="flex items-center text-sm text-gray-600">
+        <a href="/" class="hover:text-blue-600">Home</a>
+        <span class="mx-2">→</span>
+        <a href={`/${frontmatter.category}`} class="hover:text-blue-600 capitalize">{frontmatter.category}</a>
+        <span class="mx-2">→</span>
+        <span class="text-gray-900">{frontmatter.title}</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="text-blue-600 font-semibold text-sm uppercase tracking-wide">{frontmatter.quarter} Rankings</span>
+          <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">{frontmatter.title}</h1>
+          <p class="mt-2 text-xl text-gray-600 max-w-2xl">{frontmatter.description}</p>
+        </div>
+        <div class="text-right">
+          <span class="text-sm text-gray-500">Last updated</span>
+          <p class="font-semibold text-gray-900">{frontmatter.lastUpdated}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Pinakasulit Winner Card -->
+    {pinakasulit && (
+      <div class="mb-12 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-400 rounded-2xl p-6 md:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-4xl">🏆</span>
+          <div>
+            <span class="bg-yellow-400 text-gray-900 text-sm font-bold px-3 py-1 rounded-full">PINAKASULIT PICK</span>
+            <p class="text-sm text-gray-600 mt-1">Best value across all price ranges</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="md:col-span-1">
+            <img src={pinakasulit.image} alt={pinakasulit.name} class="w-full h-48 object-cover rounded-lg" />
+          </div>
+          <div class="md:col-span-2">
+            <h2 class="text-2xl font-bold text-gray-900">{pinakasulit.name}</h2>
+            <p class="text-gray-600 mt-2">{pinakasulit.tagline}</p>
+            <div class="flex flex-wrap gap-4 mt-4">
+              <div class="text-center">
+                <p class="text-2xl font-bold text-blue-600">₱{pinakasulit.price.toLocaleString()}</p>
+                <p class="text-sm text-gray-500">Best Price</p>
+              </div>
+              <div class="text-center">
+                <p class="text-2xl font-bold text-green-600">{pinakasulit.rating}/5</p>
+                <p class="text-sm text-gray-500">User Rating</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 mt-6">
+              {pinakasulit.links.map((link) => (
+                <a 
+                  href={link.url} 
+                  class={`px-6 py-3 rounded-lg font-semibold transition ${
+                    link.store === 'Lazada' 
+                      ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                      : 'bg-orange-500 text-white hover:bg-orange-600'
+                  }`}
+                >
+                  Check {link.store} Price
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <!-- Quick Filters -->
+    <div class="mb-8 flex flex-wrap gap-3">
+      <button class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium">All Price Ranges</button>
+      <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-300 transition">Under ₱10k</button>
+      <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-300 transition">₱10k-20k</button>
+      <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-300 transition">₱20k-30k</button>
+      <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-300 transition">₱30k+</button>
+    </div>
+
+    <!-- Products List -->
+    <div class="space-y-8">
+      {products.map((product, index) => (
+        <article class={`bg-white rounded-xl shadow-sm border ${product.pinakasulit ? 'border-yellow-400 ring-2 ring-yellow-100' : 'border-gray-200'} overflow-hidden`}>
+          <!-- Rank Badge -->
+          <div class={`px-6 py-3 flex items-center justify-between ${
+            index === 0 ? 'bg-yellow-100' : 
+            index === 1 ? 'bg-gray-100' : 
+            index === 2 ? 'bg-orange-50' : 'bg-gray-50'
+          }`}>
+            <div class="flex items-center gap-3">
+              <span class={`text-2xl font-bold ${
+                index === 0 ? 'text-yellow-700' : 
+                index === 1 ? 'text-gray-700' : 
+                index === 2 ? 'text-orange-700' : 'text-gray-600'
+              }`}>
+                #{index + 1}
+              </span>
+              <span class="font-semibold text-gray-900">
+                {index === 0 ? 'Best Overall' : index === 1 ? 'Best Runner-up' : index === 2 ? 'Best Budget Pick' : `Rank ${index + 1}`}
+              </span>
+              {product.pinakasulit && (
+                <span class="bg-yellow-400 text-gray-900 text-xs font-bold px-2 py-1 rounded">🏆 PINAKASULIT</span>
+              )}
+            </div>
+            <span class="text-sm text-gray-500">{product.priceRange}</span>
+          </div>
+
+          <div class="p-6">
+            <div class="grid md:grid-cols-3 gap-6">
+              <!-- Product Image -->
+              <div class="md:col-span-1">
+                <img src={product.image} alt={product.name} class="w-full h-56 object-cover rounded-lg" />
+              </div>
+
+              <!-- Product Info -->
+              <div class="md:col-span-2">
+                <h2 class="text-2xl font-bold text-gray-900">{product.name}</h2>
+                <p class="text-gray-600 mt-2">{product.description}</p>
+
+                <!-- Specs -->
+                <div class="mt-4">
+                  <h3 class="font-semibold text-gray-900 mb-2">Key Specs:</h3>
+                  <ul class="grid grid-cols-2 gap-2">
+                    {product.specs.map((spec) => (
+                      <li class="flex items-center gap-2 text-sm text-gray-600">
+                        <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        {spec}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <!-- Pros/Cons -->
+                <div class="mt-4 grid md:grid-cols-2 gap-4">
+                  <div>
+                    <h3 class="font-semibold text-green-700 mb-2 flex items-center gap-2">
+                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                      Pros
+                    </h3>
+                    <ul class="space-y-1">
+                      {product.pros.map((pro) => (
+                        <li class="text-sm text-gray-600">{pro}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-red-700 mb-2 flex items-center gap-2">
+                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                      Cons
+                    </h3>
+                    <ul class="space-y-1">
+                      {product.cons.map((con) => (
+                        <li class="text-sm text-gray-600">{con}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Price & CTA -->
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                  <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <p class="text-sm text-gray-500">Starting from</p>
+                      <p class="text-3xl font-bold text-blue-600">₱{product.price.toLocaleString()}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                      {product.links.map((link) => (
+                        <a 
+                          href={link.url} 
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class={`px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2 ${
+                            link.store === 'Lazada' 
+                              ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                              : 'bg-orange-500 text-white hover:bg-orange-600'
+                          }`}
+                        >
+                          Check {link.store}
+                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                          </svg>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Methodology -->
+    <section class="mt-16 bg-gray-50 rounded-xl p-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">How We Ranked These</h2>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div>
+          <div class="text-3xl mb-2">💰</div>
+          <h3 class="font-semibold text-gray-900">Value</h3>
+          <p class="text-sm text-gray-600">Price-to-performance ratio</p>
+        </div>
+        <div>
+          <div class="text-3xl mb-2">⭐</div>
+          <h3 class="font-semibold text-gray-900">Reviews</h3>
+          <p class="text-sm text-gray-600">User ratings & feedback</p>
+        </div>
+        <div>
+          <div class="text-3xl mb-2">📊</div>
+          <h3 class="font-semibold text-gray-900">Specs</h3>
+          <p class="text-sm text-gray-600">Technical comparison</p>
+        </div>
+        <div>
+          <div class="text-3xl mb-2">🏪</div>
+          <h3 class="font-semibold text-gray-900">Availability</h3>
+          <p class="text-sm text-gray-600">Stock & seller reputation</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclosure -->
+    <div class="mt-8 p-4 bg-blue-50 rounded-lg text-sm text-blue-800">
+      <p><strong>Disclosure:</strong> SulitPicks earns commission from affiliate links. We only recommend products we believe offer genuine value. Prices and availability are updated regularly but may change. Always verify current prices before purchasing.</p>
+    </div>
+  </main>
+</Layout>

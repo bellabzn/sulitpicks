@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const rankings = [
+  {
+    title: "Best Smartphones Under ₱10,000",
+    description: "Budget champions that don't feel cheap",
+    update: "Q1 2026",
+    link: "/rankings/smartphones/best-under-10000"
+  },
+  {
+    title: "Best Smartphones Under ₱20,000",
+    description: "The sweet spot for value and performance",
+    update: "Q1 2026",
+    link: "/rankings/smartphones/best-under-20000"
+  },
+  {
+    title: "Best Smartphones Under ₱30,000",
+    description: "Premium features without flagship prices",
+    update: "Coming Q2 2026",
+    link: "#"
+  },
+  {
+    title: "Best Flagship Smartphones",
+    description: "No compromises—just the best of the best",
+    update: "Coming Q2 2026",
+    link: "#"
+  }
+];
+
+const popularBrands = ["Xiaomi", "realme", "Samsung", "OPPO", "vivo", "TECNO", "POCO", "Infinix", "Motorola"];
+---
+
+<Layout title="Smartphone Rankings" description="Find the best smartphones for every budget in the Philippines. Expert rankings updated quarterly.">
+  <!-- Header -->
+  <div class="bg-gray-900 text-white py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-4 mb-4">
+        <span class="text-4xl">📱</span>
+        <span class="text-gray-400">Smartphone Rankings</span>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold">Find Your Perfect Phone</h1>
+      <p class="mt-4 text-xl text-gray-300 max-w-2xl">Expert rankings for every budget. Updated quarterly with the latest prices and availability in the Philippines.</p>
+    </div>
+  </div>
+
+  <!-- Rankings List -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid gap-6">
+      {rankings.map((ranking) => (
+        <a href={ranking.link} class="group bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md hover:border-blue-300 transition">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-3 mb-2">
+                <h2 class="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition">{ranking.title}</h2>
+                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded">{ranking.update}</span>
+              </div>
+              <p class="text-gray-600">{ranking.description}</p>
+            </div>
+            <div class="flex items-center text-blue-600 font-medium">
+              View Ranking
+              <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Popular Brands -->
+    <section class="mt-16">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">Brands We Cover</h2>
+      <div class="flex flex-wrap gap-3">
+        {popularBrands.map((brand) => (
+          <span class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium">{brand}</span>
+        ))}
+      </div>
+    </section>
+
+    <!-- Buying Guide -->
+    <section class="mt-16 bg-blue-50 rounded-xl p-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Smartphone Buying Guide</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-2">₱10,000 and Below</h3>
+          <p class="text-gray-600 text-sm">Focus on battery life and basic performance. Expect compromises on camera and build quality.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-2">₱10,000 - ₱20,000</h3>
+          <p class="text-gray-600 text-sm">The sweet spot. You get reliable performance, decent cameras, and often 120Hz displays. Best value range.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-900 mb-2">₱20,000+</h3>
+          <p class="text-gray-600 text-sm">Premium features like telephoto cameras, wireless charging, and flagship processors. Diminishing returns above ₱35k.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

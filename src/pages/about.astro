@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About Us" description="Learn about SulitPicks - how we rank products, our methodology, and our mission to help Filipino shoppers find the best value.">
+  <div class="bg-gray-50 border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h1 class="text-4xl font-bold text-gray-900">About SulitPicks</h1>
+      <p class="mt-4 text-xl text-gray-600">Helping Filipinos find the best value in every purchase</p>
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Mission -->
+    <section class="mb-16">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Our Mission</h2>
+      <p class="text-gray-600 text-lg leading-relaxed">
+        SulitPicks was born from a simple frustration: too many choices, not enough clarity. As tech enthusiasts 
+        and bargain hunters, we were tired of sifting through hundreds of products, fake reviews, and confusing specs.
+      </p>
+      <p class="text-gray-600 text-lg leading-relaxed mt-4">
+        So we built what we wished existed: a straightforward, no-nonsense ranking of the best value products 
+        for Filipino shoppers. No fluff. No sponsored placements. Just honest analysis of what gives you the 
+        most <em>sulit</em> for your hard-earned peso.
+      </p>
+    </section>
+
+    <!-- Methodology -->
+    <section class="mb-16">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">How We Rank Products</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6 mt-6">
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+          <div class="text-3xl mb-3">💰</div>
+          <h3 class="font-semibold text-gray-900">Value Analysis</h3>
+          <p class="text-gray-600 mt-2">We calculate price-to-performance ratios, comparing specs, build quality, and features against price. The cheaper option only wins if it delivers comparable value.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+          <div class="text-3xl mb-3">⭐</div>
+          <h3 class="font-semibold text-gray-900">Real User Reviews</h3>
+          <p class="text-gray-600 mt-2">We aggregate and analyze hundreds of verified buyer reviews from Lazada, Shopee, and other platforms. We look for recurring praise and complaints that marketing won't tell you.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+          <div class="text-3xl mb-3">📊</div>
+          <h3 class="font-semibold text-gray-900">Hands-On Testing</h3>
+          <p class="text-gray-600 mt-2">When possible, we test products ourselves. For categories we can't personally test (like every smartphone), we rely on trusted tech reviewers and community feedback.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+          <div class="text-3xl mb-3">🔄</div>
+          <h3 class="font-semibold text-gray-900">Regular Updates</h3>
+          <p class="text-gray-600 mt-2">Markets change fast. We update our rankings quarterly (Q1, Q2, Q3, Q4) to reflect new releases, price drops, and changing availability.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Pinakasulit Badge -->
+    <section class="mb-16 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-8">
+      <div class="flex items-start gap-4">
+        <span class="text-5xl">🏆</span>
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900 mb-3">The Pinakasulit Badge</h2>
+          <p class="text-gray-700 leading-relaxed">
+            Our highest honor. The Pinakasulit badge goes to the single product offering the best quality-to-price 
+            ratio across an entire category. It's not always the cheapest, and it's not always the most expensive—it's 
+            the one that delivers the most value for the majority of buyers.
+          </p>
+          <p class="text-gray-700 leading-relaxed mt-4">
+            When you see this badge, you can buy with confidence. We've done the math, read the reviews, and 
+            determined this is the smartest purchase you can make in that category right now.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclosure -->
+    <section class="mb-16">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Affiliate Disclosure</h2>
+      <p class="text-gray-600 leading-relaxed">
+        SulitPicks participates in affiliate programs including Lazada and Shopee affiliates. This means we earn 
+        a small commission when you click our links and make a purchase—at no extra cost to you.
+      </p>
+      <p class="text-gray-600 leading-relaxed mt-4">
+        <strong>Important:</strong> This does not influence our rankings. We select and rank products based solely 
+        on merit, value, and user feedback. We often recommend products with lower commission rates if they offer 
+        better value. Our reputation depends on honest recommendations, not quick payouts.
+      </p>
+    </section>
+
+    <!-- Contact -->
+    <section class="text-center bg-gray-900 text-white rounded-xl p-8">
+      <h2 class="text-2xl font-bold mb-4">Questions or Suggestions?</h2>
+      <p class="text-gray-300 mb-6">We'd love to hear from you. Whether it's a product recommendation, correction, or partnership inquiry.</p>
+      <a href="mailto:hello@sulitpicks.com" class="inline-block bg-yellow-400 text-gray-900 px-8 py-3 rounded-lg font-bold hover:bg-yellow-300 transition">
+        Email Us
+      </a>
+    </section>
+  </main>
+</Layout>

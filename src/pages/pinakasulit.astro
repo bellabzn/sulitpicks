@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pinakasulitPicks = [
+  {
+    category: "Smartphones",
+    product: "Xiaomi Redmi Note 13 Pro",
+    price: "₱15,999",
+    tagline: "Flagship features at mid-range price",
+    why: "200MP camera, 120Hz AMOLED, 67W charging—unbeatable combo under ₱20k",
+    link: "/rankings/smartphones/best-under-20000"
+  },
+  {
+    category: "Laptops",
+    product: "ASUS Vivobook 15",
+    price: "₱28,995",
+    tagline: "Work-from-home essential",
+    why: "Ryzen 5, 16GB RAM, IPS display—rare specs at this price point",
+    link: "/rankings/laptops/best-remote-work"
+  },
+  {
+    category: "Earbuds",
+    product: "SoundPEATS Air4 Pro",
+    price: "₱2,499",
+    tagline: "ANC without the premium",
+    why: "Active noise cancelling, aptX Lossless, 26hr battery—budget king",
+    link: "/rankings/earbuds/best-tws-2026"
+  }
+];
+---
+
+<Layout title="Pinakasulit Picks" description="The best value products across all categories. The single smartest purchase you can make in each category right now.">
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-yellow-400 via-orange-400 to-orange-500 text-white py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-6xl mb-6 block">🏆</span>
+      <h1 class="text-4xl md:text-6xl font-bold mb-6">Pinakasulit Picks</h1>
+      <p class="text-xl md:text-2xl text-yellow-100 max-w-2xl mx-auto">
+        The single best value product in each category. 
+        The smartest purchase you can make right now.
+      </p>
+    </div>
+  </section>
+
+  <!-- Explanation -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">What Makes Something "Pinakasulit?"</h2>
+      <p class="text-gray-600 text-lg">
+        It's not just about being cheap. And it's not about being the most premium. 
+        It's that sweet spot where quality, features, and price intersect to create 
+        genuine value. The product that makes you think, "I got way more than I paid for."
+      </p>
+    </div>
+
+    <!-- Current Winners -->
+    <div class="grid gap-8">
+      {pinakasulitPicks.map((pick, index) => (
+        <a href={pick.link} class="group bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-yellow-400 hover:shadow-xl transition">
+          <div class="h-16 bg-gradient-to-r from-yellow-400 to-orange-400 flex items-center px-6">
+            <span class="text-xl font-bold text-white">{pick.category}</span>
+          </div>
+          <div class="p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-3xl font-bold text-orange-600">#{index + 1}</span>
+                  <span class="bg-yellow-100 text-yellow-800 text-sm font-bold px-3 py-1 rounded-full">PINAKASULIT {pick.category.toUpperCase()}</span>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 group-hover:text-orange-600 transition">{pick.product}</h3>
+                <p class="text-lg text-gray-600 mt-1">{pick.tagline}</p>
+                <p class="text-gray-500 mt-3">{pick.why}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-3xl font-bold text-blue-600">{pick.price}</p>
+                <span class="text-blue-600 font-medium group-hover:underline">View Full Ranking →</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-12 text-center">
+      <h3 class="text-xl font-bold text-gray-900 mb-4">See All Rankings by Category</h3>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/smartphones" class="px-6 py-3 bg-gray-900 text-white rounded-lg font-semibold hover:bg-gray-800 transition">Smartphones</a>
+        <a href="/laptops" class="px-6 py-3 bg-gray-900 text-white rounded-lg font-semibold hover:bg-gray-800 transition">Laptops</a>
+        <a href="/earbuds" class="px-6 py-3 bg-gray-900 text-white rounded-lg font-semibold hover:bg-gray-800 transition">Earbuds</a>
+        <a href="/keyboards" class="px-6 py-3 bg-gray-900 text-white rounded-lg font-semibold hover:bg-gray-800 transition">Keyboards</a>
+      </div>
+    </div>
+  </section>
+</Layout>
